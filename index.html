@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金玉玺 - 个人简介</title>
+    <style>
+        /* 全局样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 科技风背景：深色渐变+网格线条 */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 50%, #0f0f23 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            color: #e0e0ff;
+            position: relative;
+        }
+
+        /* 科技网格背景线条 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(50, 100, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(50, 100, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 科技感标题卡片 */
+        .header-card {
+            text-align: center;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            background: rgba(20, 30, 60, 0.7);
+            border: 1px solid rgba(80, 150, 255, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(50, 120, 255, 0.2), inset 0 0 20px rgba(50, 120, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 霓虹光效动画 */
+        .header-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(100, 150, 255, 0.3), transparent);
+            animation: rotate 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 姓名样式 */
+        .name {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4fc3ff, #7f7fff, #4fc3ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShine 3s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* 学院样式 */
+        .college {
+            font-size: 20px;
+            color: #a0c4ff;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* 内容模块通用样式 */
+        .section {
+            background: rgba(20, 30, 60, 0.6);
+            border: 1px solid rgba(80, 150, 255, 0.25);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(50, 120, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(80, 160, 255, 0.2);
+            border-color: rgba(100, 180, 255, 0.5);
+        }
+
+        /* 模块标题 */
+        .section-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #66bfff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(100, 180, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 模块标题小图标 */
+        .section-title::before {
+            content: '▶';
+            color: #4fc3ff;
+            font-size: 18px;
+        }
+
+        /* 个人介绍文本 */
+        .intro-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #d0d0ff;
+            text-align: justify;
+        }
+
+        /* 优势列表样式 */
+        .advantage-list {
+            list-style: none;
+        }
+
+        .advantage-item {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: rgba(30, 45, 80, 0.5);
+            border-left: 4px solid #4fc3ff;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .advantage-item:hover {
+            background: rgba(40, 60, 100, 0.6);
+            border-left-color: #7f7fff;
+            padding-left: 25px;
+        }
+
+        .advantage-item strong {
+            color: #66bfff;
+            font-size: 17px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .advantage-item p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #c0c0ff;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 36px;
+            }
+            .college {
+                font-size: 18px;
+            }
+            .section {
+                padding: 25px 20px;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部信息卡片 -->
+        <div class="header-card">
+            <h1 class="name">金玉玺</h1>
+            <p class="college">武汉大学 新闻与传播学院</p>
+        </div>
+
+        <!-- 个人介绍模块 -->
+        <div class="section">
+            <h2 class="section-title">个人介绍</h2>
+            <p class="intro-text">
+                武汉大学广告学专业在读（辅修工商管理），共青团员，20岁，综合成绩位列专业前列。深耕视频策划、新媒体运营领域，拥有多段省级媒体实习经历，参与新闻采编、短视频创作与账号运营，实战经验扎实；热衷各类专业竞赛，斩获多项国家级大奖，兼具创意策划、视频制作与团队统筹能力，积极参与社会实践，具备良好的沟通执行与责任意识。
+            </p>
+        </div>
+
+        <!-- 个人优势模块 -->
+        <div class="section">
+            <h2 class="section-title">个人优势</h2>
+            <ul class="advantage-list">
+                <li class="advantage-item">
+                    <strong>专业功底扎实</strong>
+                    <p>主修广告学、辅修工商管理，精通广告策划、新媒体运营、市场营销相关知识，兼具商业思维与传播素养。</p>
+                </li>
+                <li class="advantage-item">
+                    <strong>实战经验丰富</strong>
+                    <p>拥有贵州多彩新媒体、遵义市新闻传媒中心、贵州广播电视台等省级媒体实习经历，擅长短视频策划、剪辑与账号运营，作品累计播放量超15万。</p>
+                </li>
+                <li class="advantage-item">
+                    <strong>竞赛成果亮眼</strong>
+                    <p>斩获全国商业精英挑战赛、“用英语讲好中国故事”短视频大赛等多项国家级一等奖、特等奖，擅长视频矩阵打造、创意策划与团队统筹，全网视频播放量累计超160万。</p>
+                </li>
+                <li class="advantage-item">
+                    <strong>综合能力突出</strong>
+                    <p>具备优秀的文案创作、美工设计、活动统筹能力，社会实践表现优异，获多项荣誉称号，沟通协作与抗压能力强。</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
